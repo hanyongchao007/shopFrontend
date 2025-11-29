@@ -1,0 +1,17 @@
+{
+  "name": "shop-frontend",
+  "version": "1.0.0",
+  "description": "Shop Frontend for WeChat MiniProgram",
+  "type": "module",
+  "scripts": {
+    "build": "echo '使用微信开发者工具进行构建' && echo '构建命令已执行'",
+    "dev": "echo '使用微信开发者工具进行开发'",
+    "test": "echo '暂无测试用例'"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "shop"
+  ]
+}
+

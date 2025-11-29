@@ -1,0 +1,44 @@
+<!--pages/address/list.wxml-->
+<view class="address-container">
+  <!-- 状态栏占位 -->
+  <view class="status-bar-spacer"></view>
+  
+  <view class="address-page">
+    <!-- 头部导航 -->
+    <view class="header-nav">
+      <view class="nav-back" bindtap="backToPrevious">
+        <text class="back-icon">←</text>
+      </view>
+      <text class="nav-title">地址管理</text>
+      <view class="nav-placeholder"></view>
+    </view>
+
+    <!-- 地址列表 -->
+    <view class="address-list">
+      <view class="address-item" wx:for="{{addressList}}" wx:key="id" bindtap="selectAddress" data-index="{{index}}">
+        <view class="address-header">
+          <text class="address-name">{{item.name}}</text>
+          <text class="address-phone">{{item.phone}}</text>
+          <text class="address-default" wx:if="{{item.isDefault}}">默认</text>
+        </view>
+        <text class="address-detail">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</text>
+        <view class="address-actions">
+          <text class="action-text" bindtap="editAddress" data-id="{{item.id}}">编辑</text>
+          <text class="action-text" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+          <text class="action-text" bindtap="setDefault" data-id="{{item.id}}" wx:if="{{!item.isDefault}}">设为默认</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空地址状态 -->
+    <view class="empty-address" wx:if="{{addressList.length === 0}}">
+      <view class="empty-icon">📦</view>
+      <text class="empty-text">暂无收货地址</text>
+    </view>
+
+    <!-- 添加地址按钮 -->
+    <view class="add-address-btn" bindtap="addAddress">
+      <text class="add-btn-text">+ 新增收货地址</text>
+    </view>
+  </view>
+</view>

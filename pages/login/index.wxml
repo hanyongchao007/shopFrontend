@@ -1,0 +1,93 @@
+<!--pages/login/index.wxml-->
+<view class="login-page">
+  <!-- 背景装饰 -->
+  <view class="bg-gradient"></view>
+  <view class="bg-blur"></view>
+
+  <!-- 顶部品牌 -->
+  <view class="brand">
+    <image class="brand-logo" src="/images/qrcode-example.png" mode="aspectFit"></image>
+    <view class="brand-text">
+      <text class="brand-title">欢迎登录</text>
+      <text class="brand-subtitle">商品管理系统</text>
+    </view>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <!-- 手机号输入 -->
+    <view class="form-item">
+      <view class="field">
+        <text class="iconfont icon-shouji field-icon"></text>
+        <input 
+          class="field-input" 
+          type="number" 
+          placeholder="请输入手机号" 
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+      </view>
+      <text class="error" wx:if="{{phoneError}}">{{phoneError}}</text>
+    </view>
+
+    <!-- 验证码输入 + 获取按钮 -->
+    <view class="form-item">
+      <view class="field">
+        <text class="iconfont icon-mima field-icon"></text>
+        <input 
+          class="field-input" 
+          type="number" 
+          placeholder="请输入验证码" 
+          value="{{verificationCode}}"
+          bindinput="onCodeInput"
+          maxlength="6"
+        />
+        <button 
+          class="code-btn {{countdown > 0 ? 'disabled' : ''}}" 
+          bindtap="sendVerificationCode"
+          disabled="{{countdown > 0 || loading}}"
+          size="mini"
+        >
+          {{countdown > 0 ? countdown + '秒后重发' : '获取验证码'}}
+        </button>
+      </view>
+      <text class="error" wx:if="{{codeError}}">{{codeError}}</text>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button 
+      class="primary-btn {{loading ? 'disabled' : ''}}" 
+      bindtap="login"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登 录'}}
+    </button>
+
+    <!-- 分隔符 -->
+    <view class="divider">
+      <view class="line"></view>
+      <text class="divider-text">或</text>
+      <view class="line"></view>
+    </view>
+
+    <!-- 扫码登录入口 -->
+    <button 
+      class="ghost-btn {{scanLoading ? 'disabled' : ''}}" 
+      bindtap="scanLogin"
+      disabled="{{scanLoading}}"
+      open-type=""
+    >
+      <text class="ghost-icon">📷</text>
+      <text>扫码登录</text>
+    </button>
+
+    <!-- 错误提示 -->
+    <text class="error center" wx:if="{{loginError}}">{{loginError}}</text>
+
+    <!-- 提示信息 -->
+    <view class="tips">
+      <text>温馨提示：首次登录请输入手机号获取验证码；或扫描包含手机号的二维码（例如：login:phone:13800138000）。</text>
+    </view>
+  </view>
+</view>

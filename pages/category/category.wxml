@@ -1,0 +1,100 @@
+<!-- 分类页面 -->
+<view class="category-container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <view class="search-icon">
+        <text class="iconfont icon-sousuo">🔍</text>
+      </view>
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="搜索商品名称" 
+        bindinput="onSearchInput"
+        bindconfirm="handleSearch"
+        value="{{searchKeyword}}"
+      />
+      <view class="search-btn" bindtap="handleSearch">搜索</view>
+    </view>
+  </view>
+
+  <!-- 分类区域 -->
+  <view class="category-section">
+    <!-- 左侧分类导航 -->
+    <scroll-view class="category-nav" scroll-y>
+      <view 
+        class="nav-item {{currentCategory == item.id ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        bindtap="switchCategory"
+        data-category="{{item.id}}"
+      >
+        <text class="nav-text">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧内容区域 -->
+    <view class="category-content">
+      <!-- 子分类导航 -->
+      <scroll-view class="subcategory-nav" scroll-x wx:if="{{currentSubcategories.length > 0}}">
+        <view 
+          class="subcategory-item {{currentSubcategory == item.id ? 'active' : ''}}" 
+          wx:for="{{currentSubcategories}}" 
+          wx:key="id"
+          bindtap="switchSubcategory"
+          data-subcategory="{{item.id}}"
+        >
+          <text class="subcategory-text">{{item.name}}</text>
+        </view>
+      </scroll-view>
+
+      <!-- 商品列表 -->
+      <view class="product-section">
+
+        <!-- 商品列表 -->
+        <view class="product-list">
+          <view 
+            class="product-card" 
+            wx:for="{{filteredProducts}}" 
+            wx:key="id"
+            bindtap="goToProductDetail"
+            data-id="{{item.id}}"
+          >
+            <view class="card-image">
+              <image class="product-image" src="{{item.image || '/images/products/iphone15.jpg'}}" mode="aspectFill" />
+              <view class="product-tag new" wx:if="{{item.new}}">新品</view>
+              <view class="product-tag hot" wx:if="{{item.hot}}">热销</view>
+            </view>
+            <view class="card-content">
+              <text class="product-name">{{item.name}}</text>
+              <text class="product-desc">{{item.description}}</text>
+              <view class="price-section">
+                <text class="current-price">¥{{item.price}}</text>
+                <text class="original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="sales-info">
+                <text class="sales-count">已售{{item.sales || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 加载状态 -->
+        <view class="loading-state" wx:if="{{loading}}">
+          <text class="loading-text">加载中...</text>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-state" wx:if="{{!loading && filteredProducts.length === 0}}">
+          <image class="empty-image" src="/images/empty-cart.png" mode="aspectFit" />
+          <text class="empty-text">暂无商品</text>
+        </view>
+
+        <!-- 加载更多 -->
+        <view class="load-more" wx:if="{{hasMore && !loading}}">
+          <text class="load-more-text">上拉加载更多</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

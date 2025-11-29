@@ -1,0 +1,510 @@
+/* 购物车页面样式 */
+.cart-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 状态栏占位 */
+.status-bar {
+  height: var(--status-bar-height, 44px);
+  width: 100%;
+  background-color: #ffffff;
+}
+
+/* 状态栏占位 - 备用 */
+.status-bar-spacer {
+  height: var(--status-bar-height, 44px);
+  width: 100%;
+  background-color: #ffffff;
+}
+
+/* 顶部导航栏 */
+.cart-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  z-index: 100;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  transition: background-color 0.2s ease;
+}
+
+.nav-back:active {
+  background-color: #e0e0e0;
+  transform: scale(0.95);
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #333;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+  line-height: 1;
+}
+
+.header-placeholder {
+  width: 60rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.loading-icon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #e5e5e5;
+  border-top-color: #ff4757;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 空购物车状态 */
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  flex: 1;
+  min-height: calc(100vh - 100px);
+}
+
+.empty-cart-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.empty-cart-text {
+  font-size: 16px;
+  color: #666666;
+  margin-bottom: 24px;
+}
+
+.go-shopping-btn {
+  width: 180px;
+  height: 40px;
+  background-color: #ff4757;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 40px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* 商品列表滚动区域 */
+.cart-items-list {
+  flex: 1;
+  background-color: #f5f5f7;
+  padding-top: 10px;
+  /* 设置合适的高度 */
+  height: calc(100vh - 94px);
+  box-sizing: border-box;
+}
+
+/* 商品列表 */
+.cart-items-list {
+  background-color: #f5f5f7;
+}
+
+/* 商品项 */
+.cart-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  background-color: #ffffff;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  margin-left: 15px;
+  margin-right: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+/* 选择框样式 */
+.item-select {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  margin-top: 28px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #d0d0d0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.checkbox.selected {
+  background-color: #ff4757;
+  border-color: #ff4757;
+}
+
+.check-icon {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  display: none;
+}
+
+.checkout-btn[disabled] {
+  background-color: #ccc;
+  color: #999;
+}
+
+.checkbox.selected .check-icon {
+  display: block;
+}
+
+/* 商品图片 */
+.item-image {
+  width: 80px;
+  height: 80px;
+  margin-right: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f5f5f7;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.item-image image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.item-image image:hover {
+  transform: scale(1.05);
+}
+
+/* 商品信息 */
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 16px;
+  color: #333333;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.item-specs {
+  font-size: 13px;
+  color: #999999;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+}
+
+/* 商品价格 */
+.item-price {
+  font-size: 18px;
+  color: #ff4757;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* 商品操作区域 */
+.item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  flex-direction: row;
+}
+
+/* 数量选择器 */
+.item-quantity {
+  display: flex;
+  align-items: center;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 32px;
+}
+
+.quantity-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  color: #666666;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.quantity-btn.minus {
+  background-color: #ffffff;
+  border-right: 1px solid #eeeeee;
+}
+
+.quantity-btn.plus {
+  background-color: #ffffff;
+  border-left: 1px solid #eeeeee;
+}
+
+.quantity-btn:active {
+  background-color: #f5f5f5;
+}
+
+.quantity-input {
+  width: 50px;
+  height: 32px;
+  text-align: center;
+  border: none;
+  background-color: #f8f8f8;
+  font-size: 14px;
+  color: #333333;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 32px;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  padding: 6px 12px;
+  margin-left: 12px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:active {
+  background-color: #e5e5e5;
+}
+
+.delete-icon {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* 底部结算栏 */
+.cart-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0));
+  flex-direction: row;
+}
+
+/* 底部空白占位，防止结算栏遮挡内容 */
+.bottom-spacer {
+  height: calc(80px + env(safe-area-inset-bottom, 0));
+}
+
+/* 底部空白占位，防止结算栏遮挡内容 */
+.bottom-spacer {
+  height: 70px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.select-all {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.select-all-label {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #333333;
+  white-space: nowrap;
+}
+
+/* 结算区域 */
+.checkout-section {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.total-price {
+  display: flex;
+  align-items: baseline;
+  margin-right: 40px;
+  flex-direction: row;
+}
+
+.total-price-value {
+  font-size: 20px;
+  color: #ff4757;
+  font-weight: normal;
+  margin-right: 8px;
+}
+
+.total-price-label {
+  font-size: 14px;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.checkout-btn {
+  width: 70px;
+  height: 34px;
+  background-color: #ff4757;
+  color: #ffffff;
+  border: none;
+  border-radius: 17px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(255, 71, 87, 0.3);
+  transition: all 0.2s ease;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.checkout-btn[disabled] {
+  background-color: #ffb3b8;
+  color: #ffffff;
+}
+
+/* 购物车数量显示 */
+.selected-count {
+  font-size: 14px;
+  color: #666666;
+  margin-left: 10px;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .header-title {
+    font-size: 17px;
+  }
+  
+  .cart-item {
+    padding: 12px;
+  }
+  
+  .item-image {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .item-name {
+    font-size: 14px;
+  }
+  
+  .item-price {
+    font-size: 16px;
+  }
+  
+  .total-price-value {
+    font-size: 16px;
+  }
+  
+  .checkout-btn {
+    width: 60px;
+    height: 32px;
+    font-size: 13px;
+  }
+  
+  .quantity-btn {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .quantity-input {
+    width: 40px;
+    height: 28px;
+    font-size: 13px;
+  }
+  
+  .cart-footer {
+    height: 60px;
+    padding: 0 15px;
+  }
+}

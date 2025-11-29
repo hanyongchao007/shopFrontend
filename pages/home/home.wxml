@@ -1,0 +1,133 @@
+<!-- 首页布局 -->
+<view class="home-container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-container">
+      <view class="search-icon">
+        <text class="iconfont icon-sousuo">🔍</text>
+      </view>
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="搜索商品名称" 
+        bindinput="onSearchInput"
+        bindconfirm="handleSearch"
+        value="{{searchKeyword}}"
+      />
+      <view class="search-btn" bindtap="handleSearch">搜索</view>
+    </view>
+  </view>
+
+  <!-- 轮播图区域 -->
+  <view class="swiper-section">
+    <swiper 
+      class="home-swiper" 
+      indicator-dots="true" 
+      autoplay="true" 
+      interval="3000" 
+      duration="500"
+      indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#fff"
+      bindchange="onSwiperTap"
+    >
+      <swiper-item wx:for="{{swiperList}}" wx:key="id">
+        <view class="swiper-item">
+          <image class="swiper-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="swiper-title">{{item.title}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 选项卡区域 -->
+  <view class="tab-section">
+    <view class="tab-container">
+      <view 
+        class="tab-item {{currentTab === 'recommend' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="recommend"
+      >
+        <text class="tab-text">精选推荐</text>
+        <view class="tab-indicator"></view>
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'hot' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="hot"
+      >
+        <text class="tab-text">销量最高</text>
+        <view class="tab-indicator"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表区域 -->
+  <view class="product-section">
+    <!-- 精选推荐商品 -->
+    <view class="product-list" wx:if="{{currentTab === 'recommend'}}">
+      <view 
+        class="product-card" 
+        wx:for="{{recommendProducts}}" 
+        wx:key="id"
+        bindtap="goToProductDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="card-image">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="product-tag new" wx:if="{{item.new}}">新品</view>
+          <view class="product-tag hot" wx:if="{{item.hot}}">热销</view>
+        </view>
+        <view class="card-content">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="price-section">
+            <text class="current-price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="sales-info">
+            <text class="sales-count">已售{{item.sales || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 销量最高商品 -->
+    <view class="product-list" wx:if="{{currentTab === 'hot'}}">
+      <view 
+        class="product-card" 
+        wx:for="{{hotProducts}}" 
+        wx:key="id"
+        bindtap="goToProductDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="card-image">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="product-tag new" wx:if="{{item.new}}">新品</view>
+          <view class="product-tag hot" wx:if="{{item.hot}}">热销</view>
+        </view>
+        <view class="card-content">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="price-section">
+            <text class="current-price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="sales-info">
+            <text class="sales-count">已售{{item.sales || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && ((currentTab === 'recommend' && recommendProducts.length === 0) || (currentTab === 'hot' && hotProducts.length === 0))}}">
+      <image class="empty-image" src="/images/empty-cart.png" mode="aspectFit" />
+      <text class="empty-text">暂无商品</text>
+    </view>
+  </view>
+</view>

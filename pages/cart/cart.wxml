@@ -1,0 +1,96 @@
+<view class="cart-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar-spacer"></view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="cart-header">
+    <view class="nav-back" bindtap="backToPrevious">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="header-title">购物车</text>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+  </view>
+
+  <!-- 购物车为空状态 -->
+  <view class="empty-cart" wx:if="{{!loading && cartList.length === 0}}">
+    <view class="empty-cart-icon">🛒</view>
+    <text class="empty-cart-text">购物车空空如也</text>
+    <button class="go-shopping-btn" bindtap="continueShopping">去逛逛</button>
+  </view>
+
+  <!-- 购物车有商品时的结构 -->
+  <block wx:if="{{!loading && cartList.length > 0}}">
+    <!-- 商品列表滚动区域 -->
+    <scroll-view class="cart-items-list" scroll-y enhanced>
+      <!-- 商品项 -->
+      <view class="cart-item" wx:for="{{cartList}}" wx:key="id">
+        <!-- 选择框 -->
+        <view class="item-select" bindtap="toggleSelect" data-id="{{item.id}}">
+          <view class="checkbox {{item.selected ? 'selected' : ''}}">
+            <text class="check-icon" wx:if="{{item.selected}}">✓</text>
+          </view>
+        </view>
+        
+        <!-- 商品图片 -->
+        <view class="item-image">
+          <image src="{{item.productImage || '/images/products/iphone15.jpg'}}" mode="aspectFill"></image>
+        </view>
+        
+        <!-- 商品信息 -->
+        <view class="item-info">
+          <text class="item-name">{{item.productName}}</text>
+          <text class="item-specs">{{item.specifications || ''}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+          
+          <!-- 数量选择器和删除按钮 -->
+          <view class="item-actions">
+            <!-- 数量选择器 -->
+            <view class="item-quantity">
+              <view class="quantity-btn minus" bindtap="updateQuantity" data-type="decrease" data-id="{{item.id}}">-</view>
+              <text class="quantity-input">{{item.quantity}}</text>
+              <view class="quantity-btn plus" bindtap="updateQuantity" data-type="increase" data-id="{{item.id}}">+</view>
+            </view>
+            
+            <!-- 删除按钮 -->
+            <view class="delete-btn" bindtap="deleteItem" data-id="{{item.id}}">
+              <text class="delete-icon">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 底部空白占位，防止结算栏遮挡内容 -->
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+
+    <!-- 底部结算栏 - 固定在底部 -->
+    <view class="cart-footer">
+      <!-- 全选 -->
+      <view class="select-all" bindtap="toggleSelectAll">
+        <view class="checkbox {{selectedAll ? 'selected' : ''}}">
+          <text class="check-icon" wx:if="{{selectedAll}}">✓</text>
+        </view>
+        <text class="select-all-label">全选</text>
+      </view>
+      
+      <!-- 合计和结算按钮 -->
+      <view class="checkout-section">
+        <!-- 合计 -->
+        <view class="total-price">
+          <text class="total-price-value">¥{{totalPrice}}</text>
+          <text class="total-price-label">合计</text>
+        </view>
+        
+        <!-- 结算按钮 -->
+        <button class="checkout-btn" bindtap="goToCheckout" disabled="{{selectedCount === 0}}">
+          结算({{selectedCount}})
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,160 @@
+/* pages/address/edit.wxss */
+.edit-address-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.status-bar-spacer {
+  height: var(--status-bar-height, 44px);
+  background-color: #fff;
+}
+
+.edit-address-page {
+  padding-bottom: 40rpx;
+}
+
+/* 头部导航 */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.nav-placeholder {
+  width: 60rpx;
+}
+
+/* 地址表单 */
+.address-form {
+  background-color: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 0 30rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.form-textarea {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  height: 120rpx;
+  width: 100%;
+}
+
+.checkbox-item {
+  padding: 20rpx 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+}
+
+.form-checkbox {
+  transform: scale(0.8);
+  margin-right: 10rpx;
+}
+
+.checkbox-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-placeholder {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.picker-arrow {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 保存按钮 */
+.save-btn {
+  margin: 40rpx 30rpx 20rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 40rpx;
+  padding: 20rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.save-btn-text {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  margin: 0 30rpx;
+  background-color: #ff4444;
+  border-radius: 40rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.delete-btn-text {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}

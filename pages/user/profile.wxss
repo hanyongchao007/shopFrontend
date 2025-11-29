@@ -1,0 +1,303 @@
+/* pages/user/profile.wxss */
+/* 页面容器 */
+
+page {
+  background-color: #f7f7f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background-color: #f7f7f7;
+  position: relative;
+}
+
+/* 状态栏占位 */
+.status-bar-spacer {
+  height: 44rpx;
+  width: 100%;
+  background-color: #fff;
+}
+
+/* 主内容区域 */
+.profile-page {
+  width: 100%;
+  background-color: #f7f7f7;
+}
+
+/* 顶部导航栏 */
+.header-bar {
+  width: 100%;
+  height: 88rpx;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  padding-left: 30rpx;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.back-button {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #333;
+}
+
+/* 用户信息区域 */
+.user-section {
+  width: 100%;
+  background-color: #fff;
+  padding-top: 88rpx;
+  padding-bottom: 30rpx;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  width: 100%;
+}
+
+.user-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  margin-right: 30rpx;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.user-level {
+  font-size: 24rpx;
+  color: #ff9500;
+  background-color: #fff5e6;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  align-self: flex-start;
+}
+
+.edit-profile-btn {
+  padding: 12rpx 30rpx;
+  border: 1rpx solid #d9d9d9;
+  border-radius: 20rpx;
+  background-color: #f5f5f5;
+}
+
+.edit-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 快捷功能入口 */
+.quick-functions {
+  width: 100%;
+  background-color: #fff;
+  margin-top: 20rpx;
+  padding: 30rpx 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.function-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20%;
+}
+
+.function-icon {
+  margin-bottom: 16rpx;
+}
+
+.icon-bg {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-bg {
+  background-color: #e3f2fd;
+}
+
+.shipping-bg {
+  background-color: #e8f5e9;
+}
+
+.receipt-bg {
+  background-color: #fff3e0;
+}
+
+.review-bg {
+  background-color: #f3e5f5;
+}
+
+.icon-text {
+  font-size: 40rpx;
+}
+
+.function-label {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 功能菜单列表 */
+.menu-list {
+  width: 100%;
+  background-color: #fff;
+  margin-top: 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100rpx;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 24rpx;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 使用伪元素添加图标 */
+.wallet-icon::before {
+  content: '💰';
+  font-size: 36rpx;
+}
+
+.favorite-icon::before {
+  content: '❤️';
+  font-size: 36rpx;
+}
+
+.address-icon::before {
+  content: '📍';
+  font-size: 36rpx;
+}
+
+.service-icon::before {
+  content: '💬';
+  font-size: 36rpx;
+}
+
+.settings-icon::before {
+  content: '⚙️';
+  font-size: 36rpx;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+}
+
+.menu-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 未登录状态 */
+.login-prompt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.prompt-content {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  text-align: center;
+  width: 600rpx;
+}
+
+.prompt-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.login-btn {
+  background-color: #1989fa;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 20rpx;
+  padding: 20rpx 0;
+  border: none;
+  width: 100%;
+}
+
+.login-btn:active {
+  background-color: #096dd9;
+}
+
+/* 响应式设计 */
+@media screen and (min-width: 768px) {
+  .page-container {
+    max-width: 768rpx;
+    margin: 0 auto;
+    box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.1);
+  }
+}

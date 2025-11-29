@@ -1,0 +1,146 @@
+/* pages/address/list.wxss */
+.address-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.status-bar-spacer {
+  height: var(--status-bar-height, 44px);
+  background-color: #fff;
+}
+
+.address-page {
+  padding-bottom: 20rpx;
+}
+
+/* 头部导航 */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.nav-placeholder {
+  width: 60rpx;
+}
+
+/* 地址列表 */
+.address-list {
+  padding: 20rpx;
+}
+
+.address-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.address-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.address-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.address-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.address-default {
+  font-size: 24rpx;
+  color: #fff;
+  background-color: #007aff;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  margin-left: auto;
+}
+
+.address-detail {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.address-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #007aff;
+}
+
+/* 空地址状态 */
+.empty-address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 50rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 添加地址按钮 */
+.add-address-btn {
+  position: fixed;
+  bottom: 30rpx;
+  left: 30rpx;
+  right: 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 40rpx;
+  padding: 20rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.add-btn-text {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}

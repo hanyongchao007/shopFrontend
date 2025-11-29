@@ -1,0 +1,76 @@
+<view class="edit-page">
+  <!-- 头像区域 -->
+  <view class="avatar-section">
+    <view class="avatar-wrapper">
+      <image class="avatar-img" src="{{form.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="avatar-mask">
+        <text class="avatar-hint">点击更换</text>
+      </view>
+    </view>
+    <view class="avatar-tip">上传头像或输入图片URL</view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-card">
+    <!-- 头像URL -->
+    <view class="form-item">
+      <view class="item-label">
+        <text class="label-icon">🖼️</text>
+        <text class="label-text">头像链接</text>
+      </view>
+      <input
+        class="item-input"
+        placeholder="请输入头像图片URL"
+        placeholder-class="input-placeholder"
+        value="{{form.avatarUrl}}"
+        bindinput="onAvatarChange"
+      />
+    </view>
+
+    <!-- 昵称 -->
+    <view class="form-item">
+      <view class="item-label">
+        <text class="label-icon">👤</text>
+        <text class="label-text">昵称</text>
+      </view>
+      <input
+        class="item-input"
+        placeholder="请输入昵称"
+        placeholder-class="input-placeholder"
+        value="{{form.nickname}}"
+        bindinput="onNicknameChange"
+      />
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item gender-item">
+      <view class="item-label">
+        <text class="label-icon">⚥</text>
+        <text class="label-text">性别</text>
+      </view>
+      <radio-group class="gender-group" bindchange="onGenderChange">
+        <label class="gender-option {{form.gender === 0 ? 'active' : ''}}">
+          <radio value="0" checked="{{form.gender === 0}}" color="#667eea" />
+          <text>保密</text>
+        </label>
+        <label class="gender-option {{form.gender === 1 ? 'active' : ''}}">
+          <radio value="1" checked="{{form.gender === 1}}" color="#667eea" />
+          <text>男</text>
+        </label>
+        <label class="gender-option {{form.gender === 2 ? 'active' : ''}}">
+          <radio value="2" checked="{{form.gender === 2}}" color="#667eea" />
+          <text>女</text>
+        </label>
+      </radio-group>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="btn-wrapper">
+    <button class="save-btn" bindtap="save" loading="{{saving}}" disabled="{{saving}}">
+      <text wx:if="{{!saving}}">保存修改</text>
+      <text wx:else>保存中...</text>
+    </button>
+  </view>
+</view>
+

@@ -1,0 +1,219 @@
+/* pages/user/edit.wxss */
+page {
+  background: linear-gradient(180deg, #f0f4ff 0%, #fafbff 100%);
+  min-height: 100vh;
+}
+
+.edit-page {
+  padding: 40rpx 32rpx;
+  padding-bottom: 160rpx;
+}
+
+/* ==================== 头像区域 ==================== */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.15),
+              0 2rpx 8rpx rgba(102, 126, 234, 0.08);
+}
+
+.avatar-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.avatar-wrapper:active .avatar-mask {
+  opacity: 1;
+}
+
+.avatar-hint {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.avatar-tip {
+  font-size: 24rpx;
+  color: #8b95a8;
+  text-align: center;
+}
+
+/* ==================== 表单卡片 ==================== */
+.form-card {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 16rpx 0;
+  box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.08);
+  margin-bottom: 32rpx;
+}
+
+.form-item {
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #f0f2f7;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+/* 标签 */
+.item-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.label-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+  line-height: 1;
+}
+
+.label-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* 输入框 */
+.item-input {
+  width: 100%;
+  height: 88rpx;
+  background: #f7f9fc;
+  border: 2rpx solid #e8ecf2;
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: #2c3e50;
+  transition: all 0.3s;
+}
+
+.item-input:focus {
+  background: #fff;
+  border-color: #667eea;
+  box-shadow: 0 0 0 6rpx rgba(102, 126, 234, 0.1);
+}
+
+.input-placeholder {
+  color: #c5cdd8;
+  font-size: 28rpx;
+}
+
+/* ==================== 性别选择 ==================== */
+.gender-item {
+  padding-bottom: 24rpx;
+}
+
+.gender-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  background: #f7f9fc;
+  border: 2rpx solid #e8ecf2;
+  border-radius: 20rpx;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.gender-option radio {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  transform: scale(0.85);
+}
+
+.gender-option text {
+  font-size: 28rpx;
+  color: #5f6b7c;
+  font-weight: 500;
+  margin-top: 8rpx;
+}
+
+.gender-option.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-color: #667eea;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.15);
+}
+
+.gender-option.active text {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* ==================== 按钮区域 ==================== */
+.btn-wrapper {
+  padding: 0 32rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.95) 20%, #fff 50%);
+  padding: 32rpx;
+  padding-bottom: env(safe-area-inset-bottom, 32rpx);
+}
+
+.save-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 48rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.35);
+  transition: all 0.3s;
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.save-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.save-btn[disabled] {
+  background: #d5dbe5;
+  color: #a8b3c5;
+  box-shadow: none;
+}
+

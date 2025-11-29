@@ -1,0 +1,138 @@
+<!-- 商品详情页面 -->
+<view class="product-detail-container">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 商品详情内容 -->
+  <view class="product-detail-content" wx:if="{{!loading && product}}">
+    <!-- 商品图片轮播 -->
+    <swiper class="product-swiper" indicator-dots="true" autoplay="true" interval="3000">
+      <swiper-item wx:for="{{product.images || [product.image]}}" wx:key="*this">
+        <image class="product-image" src="{{item || '/images/products/huawei.jpg'}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+
+    <!-- 商品基本信息 -->
+    <view class="product-info">
+      <view class="product-header">
+        <text class="product-name">{{product.name}}</text>
+        <text class="product-tag new" wx:if="{{product.new}}">新品</text>
+        <text class="product-tag hot" wx:if="{{product.hot}}">热销</text>
+      </view>
+      
+      <view class="product-desc">{{product.description}}</view>
+      
+      <view class="price-section">
+        <text class="current-price">¥{{product.price}}</text>
+        <text class="original-price" wx:if="{{product.originalPrice > product.price}}">
+          ¥{{product.originalPrice}}
+        </text>
+      </view>
+      
+      <view class="sales-info">
+        <text class="sales-count">已售{{product.sales || 0}}件</text>
+        <text class="stock-info">库存{{product.stock || 999}}件</text>
+      </view>
+    </view>
+
+    <!-- 规格选择 -->
+    <view class="spec-section">
+      <view class="section-title" bindtap="showSpecModal">
+        <text class="title-text">规格选择</text>
+        <text class="arrow">></text>
+      </view>
+      
+      <view class="current-spec" wx:if="{{selectedSpec}}">
+        <text class="spec-text">已选：{{selectedSpec}}</text>
+      </view>
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="detail-section">
+      <view class="section-title">
+        <text class="title-text">商品详情</text>
+      </view>
+      
+      <view class="detail-content">
+        <text class="detail-text">{{product.detail || '暂无详情信息'}}</text>
+      </view>
+    </view>
+
+    <!-- 相关商品 -->
+    <view class="related-section" wx:if="{{relatedProducts.length > 0}}">
+      <view class="section-title">
+        <text class="title-text">相关商品</text>
+      </view>
+      
+      <scroll-view class="related-list" scroll-x>
+        <view 
+          class="related-item" 
+          wx:for="{{relatedProducts}}" 
+          wx:key="id"
+          bindtap="goToRelatedProduct"
+          data-id="{{item.id}}"
+        >
+          <image class="related-image" src="{{item.image}}" mode="aspectFill" />
+          <text class="related-name">{{item.name}}</text>
+          <text class="related-price">¥{{item.price}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="action-buttons">
+      <view class="action-btn cart-btn" bindtap="addToCart">
+        <text class="btn-text">加入购物车</text>
+      </view>
+      <view class="action-btn buy-btn" bindtap="buyNow">
+        <text class="btn-text">立即购买</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 规格选择弹窗 -->
+  <view class="spec-modal" wx:if="{{showSpecModal}}">
+    <view class="modal-mask" bindtap="hideSpecModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">选择规格</text>
+        <text class="close-btn" bindtap="hideSpecModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 规格选项 -->
+        <view class="spec-options">
+          <view 
+            class="spec-option {{selectedSpec === item ? 'active' : ''}}" 
+            wx:for="{{['标准版', '豪华版', '尊享版']}}" 
+            wx:key="*this"
+            bindtap="selectSpec"
+            data-spec="{{item}}"
+          >
+            <text class="spec-text">{{item}}</text>
+          </view>
+        </view>
+        
+        <!-- 数量选择 -->
+        <view class="quantity-selector">
+          <text class="quantity-label">数量</text>
+          <view class="quantity-controls">
+            <text class="quantity-btn" bindtap="decreaseQuantity">-</text>
+            <text class="quantity-value">{{quantity}}</text>
+            <text class="quantity-btn" bindtap="increaseQuantity">+</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <view class="modal-btn confirm-btn" bindtap="addToCart">
+          <text class="btn-text">确认</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
